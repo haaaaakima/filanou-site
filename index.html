@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filanou</title>
+<link rel="icon" href="icone.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="barre">
+  <a class="marque" href="index.html"><img src="icone.png" alt="" width="40" height="40"><span>Filanou</span></a>
+  <button class="langue" type="button" onclick="changerLangue()"><span lang="fr">English</span><span lang="en">Français</span></button>
+</header>
+<main>
+<div class="hero"><img src="icone.png" alt="" width="120" height="120"><h1><span lang="fr">Un dessin, droit sur son écran.</span><span lang="en">A drawing, straight to their screen.</span></h1><p><span lang="fr">Filanou te permet de dessiner pour tes proches : ton dessin apparaît sur leur écran d'accueil, avec des mots doux et vos dates importantes.</span><span lang="en">Filanou lets you draw for your loved ones: your drawing appears on their home screen, along with sweet notes and your important dates.</span></p></div>
+</main>
+<footer>
+  <nav><a href="confidentialite.html"><span lang="fr">Confidentialité</span><span lang="en">Privacy</span></a></nav>
+  <p>Contact : <a href="mailto:frimouz.pro@gmail.com">frimouz.pro@gmail.com</a></p>
+  <p><span lang="fr">Filanou est éditée par Allokrea.</span><span lang="en">Filanou is published by Allokrea.</span></p>
+</footer>
+<script>
+function appliquer(l){document.documentElement.lang=l;try{localStorage.setItem('langue',l)}catch(e){}}
+function changerLangue(){appliquer(document.documentElement.lang==='fr'?'en':'fr')}
+(function(){var l=null;try{l=localStorage.getItem('langue')}catch(e){}
+var q=new URLSearchParams(location.search).get('lang');l=q||l||((navigator.language||'fr').slice(0,2)==='fr'?'fr':'en');appliquer(l)})();
+</script>
+</body>
+</html>

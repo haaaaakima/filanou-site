@@ -1,0 +1,21 @@
+:root{--fond:#F6F4F7;--carte:rgba(255,255,255,.72);--texte:#17161A;--doux:#5A5660;--trait:rgba(23,22,26,.08);--lien:#C8505A;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--fond:#17161A;--carte:rgba(255,255,255,.06);--texte:#F6F4F7;--doux:#B4AFB9;--trait:rgba(255,255,255,.1);--lien:#F3D6D9;color-scheme:dark}}
+*{box-sizing:border-box}
+html[lang="fr"] [lang="en"],html[lang="en"] [lang="fr"]{display:none}
+body{margin:0;min-height:100vh;color:var(--texte);font:17px/1.6 "Inter",system-ui,sans-serif;background:var(--fond) radial-gradient(60% 40% at 15% 0%,#F3D6D9 0,transparent 70%) no-repeat,radial-gradient(60% 40% at 90% 10%,#D7DCF4 0,transparent 70%) no-repeat}
+@media (prefers-color-scheme:dark){body{background:var(--fond)}}
+.barre,main,footer{max-width:720px;margin:0 auto;padding-inline:18px}
+.barre{display:flex;align-items:center;justify-content:space-between;padding-block:18px}
+.marque{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--texte);font:400 28px "Instrument Serif",serif}
+.marque img{border-radius:10px}
+.langue{font:500 14px "Inter",sans-serif;color:var(--texte);background:var(--carte);border:1px solid var(--trait);border-radius:99px;padding:8px 16px;cursor:pointer}
+h1{font:400 40px/1.15 "Instrument Serif",serif;margin:12px 0 22px}
+h2{font-size:18px;font-weight:600;margin:0 0 6px}
+section{background:var(--carte);border:1px solid var(--trait);border-radius:20px;padding:16px 18px;margin-bottom:14px;backdrop-filter:blur(12px)}
+section p{margin:0 0 8px}section p:last-child{margin-bottom:0}
+ul{margin:0 0 8px;padding-left:1.3em}li{margin-bottom:4px}
+a{color:var(--lien)}
+.maj{color:var(--doux);font-size:15px}
+.hero{text-align:center;padding:40px 0 20px}.hero img{border-radius:28px}
+footer{padding-block:24px 40px;color:var(--doux);font-size:15px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:8px}
