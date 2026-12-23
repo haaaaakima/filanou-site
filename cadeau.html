@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Une surprise t'attend · Filanou</title>
+<meta property="og:title" content="Une surprise t'attend 🎁">
+<meta property="og:description" content="Elle apparaîtra sur l'écran de ton téléphone.">
+<meta property="og:image" content="https://haaaaakima.github.io/filanou-site/icone.png">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icone.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.cadeau{text-align:center;max-width:460px;margin:0 auto}
+.cadeau h1{margin:12px 0}
+.cadeau ol{list-style:none;padding:0;margin:28px 0;text-align:left}
+.cadeau li{background:var(--carte);border:1px solid var(--trait);border-radius:22px;padding:18px;margin-bottom:12px}
+.cadeau li b{display:block;font-weight:600;margin-bottom:12px}
+.bouton{display:block;width:100%;box-sizing:border-box;border:0;border-radius:999px;background:var(--texte);color:var(--fond);font:600 16px Inter,sans-serif;padding:16px;text-align:center;text-decoration:none;cursor:pointer}
+.bouton.clair{background:none;color:var(--texte);border:1.5px solid var(--texte)}
+.code{font-weight:600;font-size:clamp(24px,8vw,34px);letter-spacing:.14em;text-align:center;margin:0 0 12px;user-select:all}
+</style>
+</head>
+<body>
+<header class="barre">
+  <a class="marque" href="index.html"><img src="icone.png" alt="" width="40" height="40"><span>Filanou</span></a>
+  <button class="langue" type="button" onclick="changerLangue()"><span lang="fr">English</span><span lang="en">Français</span></button>
+</header>
+<main class="cadeau">
+<div style="font-size:72px;line-height:1" aria-hidden="true">🎁</div>
+<h1><span lang="fr">Une surprise t'attend</span><span lang="en">A surprise awaits you</span></h1>
+<p><span lang="fr">Quelqu'un a pensé à toi. Ça apparaîtra directement sur l'écran de ton iPhone.</span><span lang="en">Someone is thinking of you. It will show up right on your iPhone screen.</span></p>
+<ol>
+<li><b><span lang="fr">1. Installe Filanou, c'est gratuit</span><span lang="en">1. Install Filanou, it's free</span></b>
+<a class="bouton" href="https://apps.apple.com/app/id6845602663"><span lang="fr">Ouvrir l'App Store</span><span lang="en">Open the App Store</span></a></li>
+<li id="etape-code"><b><span lang="fr">2. Touche « J'ai reçu un cadeau ou un code » et entre ce code</span><span lang="en">2. Tap “I got a gift or a code” and enter this code</span></b>
+<p class="code" id="code"></p>
+<button class="bouton clair" type="button" id="copier"><span lang="fr">Copier le code</span><span lang="en">Copy code</span></button></li>
+</ol>
+</main>
+<footer>
+  <nav><a href="confidentialite.html"><span lang="fr">Confidentialité</span><span lang="en">Privacy</span></a></nav>
+  <p>Contact : <a href="mailto:allokrea@gmail.com">allokrea@gmail.com</a></p>
+</footer>
+<script>
+function appliquer(l){document.documentElement.lang=l;try{localStorage.setItem('langue',l)}catch(e){}}
+function changerLangue(){appliquer(document.documentElement.lang==='fr'?'en':'fr')}
+(function(){var l=null;try{l=localStorage.getItem('langue')}catch(e){}
+appliquer(l||((navigator.language||'fr').slice(0,2)==='fr'?'fr':'en'));
+// Le code est après le # : il reste dans le téléphone, il n'est jamais envoyé au site.
+var code=location.hash.slice(1).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);
+if(code.length!==8){document.getElementById('etape-code').hidden=true;return}
+document.getElementById('code').textContent=code;
+var b=document.getElementById('copier');
+b.onclick=function(){navigator.clipboard.writeText(code).then(function(){b.textContent=document.documentElement.lang==='fr'?'Code copié':'Code copied'})}})();
+</script>
+</body>
+</html>
